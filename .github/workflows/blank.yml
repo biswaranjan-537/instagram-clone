@@ -1,0 +1,41 @@
+import React from 'react';
+import { View, Text, Image, FlatList, StyleSheet } from 'react-native';
+
+const DATA = [
+  {
+    id: '1',
+    user: 'TechExplorer',
+    image: 'https://via.placeholder.com/400',
+    caption: 'Building my first app! 🚀',
+  },
+  // More posts...
+];
+
+const Post = ({ user, image, caption }) => (
+  <View style={styles.postContainer}>
+    <Text style={styles.username}>{user}</Text>
+    <Image source={{ uri: image }} style={styles.postImage} />
+    <Text style={styles.caption}><Text style={styles.bold}>{user}</Text> {caption}</Text>
+  </View>
+);
+
+export default function App() {
+  return (
+    <View style={styles.container}>
+      <FlatList
+        data={DATA}
+        renderItem={({ item }) => <Post {...item} />}
+        keyExtractor={item => item.id}
+      />
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: { flex: 1, marginTop: 50 },
+  postContainer: { marginBottom: 20 },
+  username: { fontWeight: 'bold', padding: 10 },
+  postImage: { width: '100%', height: 400 },
+  caption: { padding: 10 },
+  bold: { fontWeight: 'bold' }
+});
